@@ -31,6 +31,7 @@ deployed deliverable is correct; the committed cache wants a mechanical
 from __future__ import annotations
 
 import hashlib
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -75,11 +76,14 @@ def test_demo_artifact_sha256_prefix(relpath):
     )
 
 
+CANON = json.loads((ROOT / "reference" / "canonical_values.json").read_text(encoding="utf-8"))["chargebacks"]
+
+
 class TestHeadlineNumbers:
     def test_total_chargeback_37_month(self, roadmap):
         # $446,200 total over the 37-month window (Jan 2023 - Jan 2026).
         total = roadmap["historical_loss"].sum()
-        assert round(total, 2) == 446200.06
+        assert round(total, 2) == CANON["retailer_amount"]["all_time"]
 
     def test_annualized_not_annual(self, roadmap):
         # The mislabel the audit flagged: $446,200 is the 37-MONTH total, not an
@@ -91,8 +95,8 @@ class TestHeadlineNumbers:
     def test_total_preventable_and_pct(self, roadmap):
         prev = roadmap["prevention_value"].sum()
         total = roadmap["historical_loss"].sum()
-        assert round(prev, 2) == 324887.78
-        assert round(prev / total, 3) == 0.728
+        assert round(prev, 2) == CANON["retailer_preventable_amount"]["all_time"]
+        assert round(prev / total, 4) == CANON["retailer_preventable_pct"]["all_time"]
 
     def test_logistics_figcap_matches_chart(self, roadmap):
         # The fig-cap cites "$171K in prevention value ($245K historical loss)"

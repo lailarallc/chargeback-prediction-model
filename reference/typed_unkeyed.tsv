@@ -19,7 +19,6 @@ frontend/src/App.tsx:46	37 months (Jan 2023 – Jan 2026)	37	chargeback window l
 portfolio_project_brief_chargeback_prediction.md:104	~$325K over 37 months ($105,369/yr)	324887.78	preventable chargebacks (brief)	prose only	prose-only	yes
 portfolio_project_brief_chargeback_prediction.md:110	73% ... ~$105K/yr	105369.0	preventable share and annual value (brief)	prose only	prose-only	yes
 portfolio_project_brief_chargeback_prediction.md:179	$325K over 37 months ($105,369/yr)	324887.78	preventable (brief)	prose only	prose-only	yes
-portfolio_project_brief_chargeback_prediction.md:32	$446K over three years	446200.06	chargebacks total (brief)	prose only; = frontend/public/json/summary.json	prose-only	no
 portfolio_project_brief_chargeback_prediction.md:79	$105,369/yr	105369.0	preventable chargebacks annualized (324887.78 x12/37)	prose only	prose-only	yes
 portfolio_project_brief_chargeback_prediction.md:90	$446,200 ... 37 months ... $144,714/yr	446200.06	chargebacks total and annualized (brief)	prose only	prose-only	yes
 portfolio_project_brief_chargeback_prediction.md:94	$245K / $171K		Logistics overage historical loss / prevention value (brief table)	prose only	prose-only	no
@@ -67,7 +66,4 @@ tests/test_demo_golden.py:105	171	171431.4	logistics overage prevention value, $
 tests/test_demo_golden.py:106	245	244902	logistics overage historical loss, $K	output/frames/prevention_roadmap.csv (gitignored)	repo-export	no
 tests/test_demo_golden.py:112	0.6986	0.6986	model AUC	output/frames/model_performance.csv	repo-export	no
 tests/test_demo_golden.py:113	0.7215	0.7215	model recall	output/frames/model_performance.csv	repo-export	no
-tests/test_demo_golden.py:82	446200.06	446200.06	chargeback total, 37 months	frontend/public/json/summary.json total_chargeback_amount (src/pipeline/extract.py:23 SELECT from raw.retailer_chargebacks; roadmap src/pipeline/roadmap.py; export src/pipeline/export.py:88-124)	repo-export	no
 tests/test_demo_golden.py:89	144714	144714.21	annualized chargebacks	total x 12/37	repo-export	no
-tests/test_demo_golden.py:94	324887.78	324887.78	preventable total	frontend/public/json/summary.json total_preventable	repo-export	no
-tests/test_demo_golden.py:95	0.728	72.81	preventable share	frontend/public/json/summary.json preventable_pct 0.7281	repo-export	no
