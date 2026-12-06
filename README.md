@@ -73,6 +73,11 @@ from a single held-out temporal split. Client identity, window, preventability
 fractions, and reason-code mapping come from `engagement.yml` (copy
 [`engagement.demo.yml`](engagement.demo.yml)) — no client value is hardcoded.
 
+## How to read the two headline figures
+
+- **AUC 0.70** is measured. It comes from a single held-out split by date, and it means the model gives the higher risk score to the right shipment in about seven pairs of ten.
+- **72.8% preventable ($324,888 of $446,200)** is not measured. It is each root cause's dollars multiplied by an assumed share that could be prevented (80% data errors, 70% logistics and ship-notice timing, 60% pricing, 20% legitimate charges). The shares are set in `src/pipeline/roadmap.py` and, for client runs, in `engagement.yml`. Do not quote the figure as a finding.
+
 ## Tech stack
 
 - **Pipeline:** Python — pandas, scikit-learn, SHAP, pyarrow, joblib
