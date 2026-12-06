@@ -1,0 +1,9 @@
+{
+  "_comment": "Assumed prevention shares shown on screen beside the preventable estimate. Must equal PREVENTABILITY_FRACTIONS in src/pipeline/roadmap.py; tests/test_assumed_rates_display.py enforces it.",
+  "groups": [
+    { "label": "data errors", "rate": 0.8, "archetypes": ["data_compliance_error", "item_setup_gap"] },
+    { "label": "logistics and ship-notice timing", "rate": 0.7, "archetypes": ["logistics_overage", "asn_timing_infraction"] },
+    { "label": "pricing", "rate": 0.6, "archetypes": ["pricing_discrepancy"] },
+    { "label": "legitimate charges", "rate": 0.2, "archetypes": ["legitimate"] }
+  ]
+}

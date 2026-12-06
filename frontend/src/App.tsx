@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { RiskEntry, SimulatorEntry, Summary } from "./types";
 import { loadRiskLedger, loadSimulator, loadSummary } from "./data";
+import { assumedRatesText } from "./assumedRates";
 import RiskLedger from "./views/RiskLedger";
 import Simulator from "./views/Simulator";
 import "./App.css";
@@ -43,10 +44,12 @@ export default function App() {
             <h1>Cinderhaven Provisions — Chargeback Risk</h1>
             <p className="subtitle">
               ${Math.round(summary.total_chargeback_amount / 1000)}K in retailer
-              chargebacks over 37 months (Jan 2023 – Jan 2026) —{" "}
+              chargebacks over 37 months (Jan 2023 – Jan 2026). An estimated{" "}
               ${Math.round(summary.total_preventable / 1000)}K of it (
-              {Math.round(summary.preventable_pct * 100)}%) was preventable. The
-              model scores which upcoming shipments to fix first.
+              {Math.round(summary.preventable_pct * 100)}%) was preventable at
+              assumed prevention rates: {assumedRatesText()}. The rates are
+              assumptions, not measurements. The model scores which upcoming
+              shipments to fix first.
             </p>
           </header>
 

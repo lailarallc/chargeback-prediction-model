@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { SimulatorEntry, Summary } from "../types";
 import { formatDollars, formatPercent } from "../data";
+import { aucInTen, assumedRatesText } from "../assumedRates";
 import FixToggle from "../components/FixToggle";
 import ImpactMeter from "../components/ImpactMeter";
 import "./Simulator.css";
@@ -143,9 +144,16 @@ export default function Simulator({ entries, summary }: Props) {
                 </p>
               </div>
               <p className="summary-note">
-                Historical model: {formatDollars(summary.total_preventable)} (
+                Estimate at assumed rates:{" "}
+                {formatDollars(summary.total_preventable)} (
                 {formatPercent(summary.preventable_pct)}) of all chargebacks
-                identified as preventable. Model AUC: {summary.model_auc.toFixed(3)}.
+                preventable, assuming {assumedRatesText()} can be prevented.
+                <br />
+                Measured result: model AUC {summary.model_auc.toFixed(3)} on
+                held-out shipments with synthetic labels. Given one shipment
+                that was charged back and one that was not, the model gives the
+                higher risk score to the charged-back one about{" "}
+                {aucInTen(summary.model_auc)} times in 10.
               </p>
             </>
           ) : (

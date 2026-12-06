@@ -17,6 +17,13 @@ Each entry:
 
 ---
 
+### 2026-12-05 — Show the assumed prevention rates beside the preventable figure on screen; label the AUC as measured
+
+- **Decision:** The app header and Simulator note call the preventable figure an estimate at assumed rates and list the rates; the AUC is labelled "Measured result" with a one-sentence reading. The rates on screen come from `frontend/src/assumedRates.json`, kept equal to `PREVENTABILITY_FRACTIONS` in `src/pipeline/roadmap.py` by `tests/test_assumed_rates_display.py`.
+- **Why:** The README already said the 72.8% is assumption-driven; the screen did not. Adding the rates to `summary.json` was rejected: that file is byte-locked by the demo golden, and moving it needs a pipeline run against the database. A display copy guarded by a test keeps the golden untouched and still fails if the pipeline rates change. The AUC sentence says "synthetic labels" because the held-out AUC is measured on synthetic labels (methodology.qmd); the AUC renders as 0.699 as before, and "about 7 times in 10" is computed from it.
+- **Scope:** frontend (App.tsx, views/Simulator.tsx).
+- **Do not:** Do not hard-code the rates in TSX. Change them in `roadmap.py` and `assumedRates.json` together.
+
 ### 2026-07-24 — Map `receiving_discrepancy` to `data_compliance_error` archetype
 
 - **Decision:** `receiving_discrepancy` (dock receipt scan mismatch) maps to `data_compliance_error`, not `logistics_overage` or a new archetype.
