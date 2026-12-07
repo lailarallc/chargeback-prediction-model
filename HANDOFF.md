@@ -9,6 +9,18 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-06 — SESSION WRAP: app labels the preventable figure as an estimate; AUC as measured
+
+**Started from:** README said 72.8% preventable is assumption-driven; the app screen did not.
+
+**Did:** Header and Simulator note now call $325K / 72.8% an estimate at assumed rates and list them (80/70/60/20). AUC labelled "Measured result" (0.699, held-out, synthetic labels, ~7 in 10). Rates come from `frontend/src/assumedRates.json`, held equal to `roadmap.py` by `tests/test_assumed_rates_display.py`. Merged on owner's word (a30601d); all CI green; live site checked.
+
+**State:** main = a30601d, deployed. 221 pytest + 8 vitest + drift gate pass. Quarto reports already labelled. Shared checkout is behind origin/main (not pulled).
+
+**Next:** (1) Tracked defect: lailara-website case-study page (`site/src/app/work/chargeback-prediction-model/page.tsx`) still states $324,888 / 73% preventable and the per-cause split as fact, in body, meta description and share image — owner deferred to the site update. (2) /improve review due 2026-12-22.
+
+---
+
 ## 2026-07-24 16:45 — SESSION WRAP: receiving_discrepancy harmonized, .env password fixed, JSONs restored
 
 **Started from:** Arc complete since 2026-06-11. `receiving_discrepancy` was an unmapped reason code.

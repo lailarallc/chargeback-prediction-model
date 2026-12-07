@@ -262,3 +262,15 @@ shouldn't re-attempt dead ends because the lesson got lost.
 **Status:** Resolved
 
 **Tags:** auc, distribution-shift, temporal-split, feature-stability, asn-sent-late, gtin14, product-master-history, synthetic-data
+
+### 2026-12-06 — preview_start ignored the worktree's launch config; tracked .claude/launch.json overwritten
+
+**Attempted:** Wrote a preview entry into the worktree's `.claude/launch.json` without checking it was tracked, then called preview_start.
+
+**Why it didn't work:** The file is tracked (overwritten, caught in `git status`, restored with `git checkout`). preview_start reads the launch config of the session's root folder (`C:\Users\mssha\projects\.claude\launch.json`), not the worktree's.
+
+**What we tried instead:** Backed up the root launch.json, added a temporary entry pointing `npm --prefix` at the worktree frontend, previewed, restored the backup.
+
+**Status:** Resolved
+
+**Tags:** preview_start, launch.json, worktree, browser-preview
