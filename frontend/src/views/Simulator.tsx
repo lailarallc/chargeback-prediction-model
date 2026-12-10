@@ -97,7 +97,7 @@ export default function Simulator({ entries, summary }: Props) {
             Toggle upstream fixes to project their impact on chargeback exposure.
             Projections are an <strong>illustrative</strong> approximation from pre-scored
             SHAP attribution values (log-odds margins applied directly in probability
-            space) — directional, not a calibrated forecast, and no backend call required.
+            space), directional, not a calibrated forecast, and no backend call required.
           </p>
           {FIXABLE_FEATURES.map(({ key, label }) => (
             <FixToggle
@@ -140,7 +140,7 @@ export default function Simulator({ entries, summary }: Props) {
                     : `these ${toggleCount} conditions`}{" "}
                   would prevent an estimated{" "}
                   <strong>{formatDollars(savings)}</strong> in projected
-                  chargebacks — permanently.
+                  chargebacks, permanently.
                 </p>
               </div>
               <p className="summary-note">

@@ -92,7 +92,7 @@ export default function RiskLedger({ entries }: Props) {
         </div>
         <div className="summary-stat">
           <span className="summary-label">Top at-risk SKU</span>
-          <span className="summary-value">{topSku ?? "—"}</span>
+          <span className="summary-value">{topSku ?? "n/a"}</span>
         </div>
       </div>
 
@@ -131,7 +131,7 @@ export default function RiskLedger({ entries }: Props) {
             </div>
             <div className="pin-detail">
               <span className="pin-detail-label">Ship date</span>
-              <span className="pin-detail-value">{pinnedEntry.ship_date ?? "—"}</span>
+              <span className="pin-detail-value">{pinnedEntry.ship_date ?? "n/a"}</span>
             </div>
             <div className="pin-detail">
               <span className="pin-detail-label">Probability</span>
@@ -183,13 +183,13 @@ export default function RiskLedger({ entries }: Props) {
                 >
                   <td>{e.sku}</td>
                   <td>{retailerLabel(e.retailer)}</td>
-                  <td>{e.ship_date ?? "—"}</td>
+                  <td>{e.ship_date ?? "n/a"}</td>
                   <td>
                     <RiskBadge tier={e.risk_tier} />
                   </td>
                   <td className="num">{formatDollars(e.dollar_exposure)}</td>
                   <td className="attribution-cell">
-                    {e.attribution_string || "—"}
+                    {e.attribution_string || "n/a"}
                   </td>
                 </tr>
               );
