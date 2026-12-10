@@ -41,10 +41,10 @@ export default function App() {
       <main className="lailara-main">
         <div className="app">
           <header>
-            <h1>Cinderhaven Provisions — Chargeback Risk</h1>
+            <h1>Cinderhaven Provisions: Chargeback Risk</h1>
             <p className="subtitle">
               ${Math.round(summary.total_chargeback_amount / 1000)}K in retailer
-              chargebacks over 37 months (Jan 2023 – Jan 2026). An estimated{" "}
+              chargebacks over 37 months (Jan 2023 - Jan 2026). An estimated{" "}
               ${Math.round(summary.total_preventable / 1000)}K of it (
               {Math.round(summary.preventable_pct * 100)}%) was preventable at
               assumed prevention rates: {assumedRatesText()}. The rates are
