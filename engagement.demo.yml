@@ -26,7 +26,7 @@ demo: true
 
 basis:
   window_months: 37
-  window_label: "Jan 2023 – Jan 2026"
+  window_label: "Jan 2023 to Jan 2026"
   # Fraction of historical loss recoverable per archetype (model defaults;
   # override per client). prevention_value = historical_loss × fraction.
   preventability_fractions:

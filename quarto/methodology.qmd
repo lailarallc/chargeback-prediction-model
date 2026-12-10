@@ -103,7 +103,7 @@ The `sku_prior_chargeback_rate` feature represents how often a SKU has been char
 | `upc_missing` | product_master_history | Point-in-time boolean |
 | `case_dims_missing` | product_master_history | Point-in-time boolean |
 | `case_weight_missing` | product_master_history | Point-in-time boolean |
-| `data_quality_score` | product_master_history | Count of missing flags (0–4) |
+| `data_quality_score` | product_master_history | Count of missing flags (0 to 4) |
 | `asn_sent_late` | retailer_shipments | Boolean direct from source |
 | `days_late` | retailer_shipments | Derived from ship vs. delivery date |
 | `all_labels_scannable` | retailer_shipments | Boolean from shipment record |
