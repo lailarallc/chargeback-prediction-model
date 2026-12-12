@@ -1,6 +1,7 @@
 ---
 title: "Methodology: Predicting Chargebacks Before They Ship"
-subtitle: "Chargeback Prediction Model — Technical Appendix"
+pagetitle: "Methodology: Predicting Chargebacks Before They Ship | Chargeback Prediction Model"
+subtitle: "Chargeback Prediction Model: Technical Appendix"
 format:
   html:
     toc: true
@@ -44,7 +45,7 @@ A model trained on raw reason codes would treat these as three unrelated signals
 
 Two pathways map chargeback descriptions to five canonical archetypes:
 
-**Structured pathway.** The Cinderhaven deduction codes table (`retailer_deduction_codes.deduction_type`) uses structured enum values. A lookup dict maps each code to exactly one archetype. An unmapped code raises an explicit error rather than silently falling through — this prevents new retailer codes from corrupting the model's labels.
+**Structured pathway.** The Cinderhaven deduction codes table (`retailer_deduction_codes.deduction_type`) uses structured enum values. A lookup dict maps each code to exactly one archetype. An unmapped code raises an explicit error rather than silently falling through. This prevents new retailer codes from corrupting the model's labels.
 
 **Unstructured pathway.** The `retailer_chargebacks.reason` field is free text. An ordered keyword/regex list checks each description in priority order; the first match wins. Unmatched descriptions return `None` and are logged for manual review.
 
@@ -59,7 +60,7 @@ Two pathways map chargeback descriptions to five canonical archetypes:
 | `item_setup_gap` | SKU not registered in retailer portal before first order |
 | `legitimate` | Valid retailer deduction for confirmed over-shipment or spoilage |
 
-The mapping is defined in `src/harmonization/reason_codes.py`. Updating the mapping does not require touching the model — the harmonization layer is decoupled from the training pipeline.
+The mapping is defined in `src/harmonization/reason_codes.py`. Updating the mapping does not require touching the model; the harmonization layer is decoupled from the training pipeline.
 
 ---
 
@@ -89,7 +90,7 @@ ORDER BY snapshot_date DESC
 LIMIT 1
 ```
 
-This produces the data quality state at the moment the order shipped — not today's state, not next month's state. The distinction is the difference between a model that generalizes and one that trains on a fiction.
+This produces the data quality state at the moment the order shipped, not today's state or next month's state. The distinction is the difference between a model that generalizes and one that trains on a fiction.
 
 ### No-leakage chargeback rate
 
@@ -126,11 +127,11 @@ A GradientBoostingClassifier provides native SHAP (SHapley Additive exPlanations
 
 Positive SHAP values push the prediction above the mean (toward chargeback). Negative SHAP values push it below (away from chargeback). The feature with the largest positive SHAP value is the primary driver of the risk score.
 
-The model uses `class_weight='balanced'` because chargebacks are rare events — approximately 1.5% of shipment-SKU rows result in a chargeback. Without class balancing, a naive model achieves high accuracy by predicting "no chargeback" for every row.
+The model uses `class_weight='balanced'` because chargebacks are rare events: approximately 1.5% of shipment-SKU rows result in a chargeback. Without class balancing, a naive model achieves high accuracy by predicting "no chargeback" for every row.
 
 ### Temporal train/test split
 
-The train/test split is strictly temporal, not random. Earlier shipments go to the training set; later shipments go to the test set. A random split would leak future shipments into training — the model would learn from data it could not have seen at prediction time and overstate its real-world performance.
+The train/test split is strictly temporal, not random. Earlier shipments go to the training set; later shipments go to the test set. A random split would leak future shipments into training, and the model would learn from data it could not have seen at prediction time and overstate its real-world performance.
 
 Training set: `{python} f"{n_train:,}"` rows | Test set: `{python} f"{n_test:,}"` rows
 
@@ -144,13 +145,13 @@ Training set: `{python} f"{n_train:,}"` rows | Test set: `{python} f"{n_test:,}"
 | Training rows | `{python} f"{n_train:,}"` |
 | Test rows | `{python} f"{n_test:,}"` |
 
-An AUC of **`{python} f"{model_auc:.4f}"`** means the model ranks a randomly chosen chargeback above a randomly chosen non-chargeback shipment `{python} f"{model_auc:.0%}"` of the time — a *ranking* metric, not a flag rate. At the 0.5 threshold, recall of **`{python} f"{model_recall:.2f}"`** is the share of actual chargebacks the model flags. Both are measured on held-out data the model did not train on, using a temporal split that mirrors the real scoring scenario.
+An AUC of **`{python} f"{model_auc:.4f}"`** means the model ranks a randomly chosen chargeback above a randomly chosen non-chargeback shipment `{python} f"{model_auc:.0%}"` of the time. It is a *ranking* metric, not a flag rate. At the 0.5 threshold, recall of **`{python} f"{model_recall:.2f}"`** is the share of actual chargebacks the model flags. Both are measured on held-out data the model did not train on, using a temporal split that mirrors the real scoring scenario.
 
-### What these numbers do — and do not — demonstrate
+### What these numbers do and do not demonstrate
 
 This must be stated plainly. On Cinderhaven's **real** chargeback records, the upstream features carry no predictive signal: a baseline model scores AUC ≈ 0.50 (indistinguishable from random) despite a 96.5% shipment-join rate. Cinderhaven's synthetic database seeds chargebacks independently of data quality and ASN compliance, so no causal path exists to learn.
 
-The metrics above are therefore measured on **synthetic training labels** generated by `scripts/generate_training_data.py`, which draws each label from a known formula (chargeback risk ∝ ASN lateness × data-quality gaps). The model's job in this demonstration is to *recover that formula* — which it does, and the SHAP attribution and feature ordering match the formula's multiplier structure. That is the honest scope of the result: it shows how the interpretable scoring architecture behaves against a correctly structured dataset. It is **not** evidence of predictive skill on Cinderhaven's real chargebacks, where skill is effectively zero. The durable, real-data deliverable is the prevention roadmap, which is computed from the actual historical chargeback totals and fixed preventability fractions, independent of the model.
+The metrics above are therefore measured on **synthetic training labels** generated by `scripts/generate_training_data.py`, which draws each label from a known formula (chargeback risk ∝ ASN lateness × data-quality gaps). The model's job in this demonstration is to *recover that formula*, which it does, and the SHAP attribution and feature ordering match the formula's multiplier structure. That is the honest scope of the result: it shows how the interpretable scoring architecture behaves against a correctly structured dataset. It is **not** evidence of predictive skill on Cinderhaven's real chargebacks, where skill is effectively zero. The durable, real-data deliverable is the prevention roadmap, which is computed from the actual historical chargeback totals and fixed preventability fractions, independent of the model.
 
 ### Attribution worked example
 
@@ -188,7 +189,7 @@ The following shows how a single high-risk shipment is scored and explained.
 **Attribution string:**
 > *Missing case dimensions → logistics audit → 78% probability within 14 days*
 
-The attribution string names the top positive SHAP feature in plain language, the archetype it maps to, and the model's probability estimate. This string is pre-computed at pipeline run time and embedded in the risk ledger JSON — no backend call required at display time.
+The attribution string names the top positive SHAP feature in plain language, the archetype it maps to, and the model's probability estimate. This string is pre-computed at pipeline run time and embedded in the risk ledger JSON, so no backend call is required at display time.
 
 <div class="disclaimer">
 All performance metrics are measured on a held-out temporal test set. The worked example uses synthetic Cinderhaven demonstration data. The attribution string template, SHAP computation, and model architecture described here are implemented in <code>src/pipeline/model.py</code>.
