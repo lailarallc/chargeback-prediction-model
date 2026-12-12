@@ -3,7 +3,11 @@
    Gives each body cell a data-label from its column header so CSS can show
    "Label  value" lines; wraps cell content so it is one flex item; marks the
    first cell as the row's lead line and empty cells as hidden; restores
-   table roles that display:block strips in some browsers. */
+   table roles that display:block strips in some browsers.
+   Ranked tables (every body row's first cell is a whole number and a second
+   cell exists): the lead line reads "<rank>. <name>", with the second cell's
+   content copied into the lead cell and the second cell hidden, on mobile
+   only. Other tables keep the first cell as the lead line. */
 document.addEventListener("DOMContentLoaded", function () {
   var root = document.getElementById("quarto-document-content");
   if (!root) return;
@@ -11,6 +15,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var heads = table.querySelectorAll("thead tr:last-child th");
     var labels = Array.prototype.map.call(heads, function (th) {
       return th.textContent.trim();
+    });
+    var bodyRows = table.querySelectorAll("tbody tr");
+    var ranked = bodyRows.length > 0 && Array.prototype.every.call(bodyRows, function (tr) {
+      return tr.children.length > 1 && /^\d+$/.test(tr.children[0].textContent.trim());
     });
     table.setAttribute("role", "table");
     table.querySelectorAll("thead, tbody, tfoot").forEach(function (g) {
@@ -36,6 +44,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         col += cell.colSpan || 1;
       });
+      if (ranked && tr.parentNode.tagName === "TBODY") {
+        var lead = tr.children[0];
+        var nameCell = tr.children[1];
+        var leadName = document.createElement("span");
+        leadName.className = "lead-name";
+        leadName.textContent = ". " + nameCell.textContent.trim();
+        lead.querySelector(".cell-value").appendChild(leadName);
+        nameCell.classList.add("merged-cell");
+      }
     });
   });
 });

@@ -265,6 +265,9 @@ main.content,
    Design system, Tables > Mobile. No table scrolls sideways. data-label and
    ARIA roles are added by assets/table-stack.html. */
 
+/* Rank-row name copy used by the stacked lead line; hidden above 640px. */
+#quarto-document-content table td.lead-cell .lead-name { display: none; }
+
 @media (max-width: 640px) {
   #quarto-document-content div.cell-output-display,
   #quarto-document-content .table-wrapper {
@@ -344,6 +347,10 @@ main.content,
   }
 
   #quarto-document-content table td.empty-cell { display: none; }
+
+  /* Ranked tables: lead line reads "<rank>. <name>"; the name cell folds in. */
+  #quarto-document-content table td.lead-cell .lead-name { display: inline; }
+  #quarto-document-content table td.merged-cell { display: none; }
 
   #quarto-document-content table > tfoot > tr {
     background: #f2f2f2;
