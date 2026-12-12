@@ -1,0 +1,42 @@
+<script>
+/* Mobile table stacking (design system, Tables > Mobile <=640px).
+   Gives each body cell a data-label from its column header so CSS can show
+   "Label  value" lines; wraps cell content so it is one flex item; marks the
+   first cell as the row's lead line and empty cells as hidden; restores
+   table roles that display:block strips in some browsers. */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.getElementById("quarto-document-content");
+  if (!root) return;
+  root.querySelectorAll("table").forEach(function (table) {
+    var heads = table.querySelectorAll("thead tr:last-child th");
+    var labels = Array.prototype.map.call(heads, function (th) {
+      return th.textContent.trim();
+    });
+    table.setAttribute("role", "table");
+    table.querySelectorAll("thead, tbody, tfoot").forEach(function (g) {
+      g.setAttribute("role", "rowgroup");
+    });
+    table.querySelectorAll("tr").forEach(function (tr) {
+      tr.setAttribute("role", "row");
+    });
+    heads.forEach(function (th) { th.setAttribute("role", "columnheader"); });
+    table.querySelectorAll("tbody tr, tfoot tr").forEach(function (tr) {
+      var col = 0;
+      Array.prototype.forEach.call(tr.children, function (cell, i) {
+        cell.setAttribute("role", "cell");
+        var wrap = document.createElement("span");
+        wrap.className = "cell-value";
+        while (cell.firstChild) wrap.appendChild(cell.firstChild);
+        cell.appendChild(wrap);
+        if (wrap.textContent.trim() === "") cell.classList.add("empty-cell");
+        if (i === 0) {
+          cell.classList.add("lead-cell");
+        } else if (labels[col]) {
+          cell.setAttribute("data-label", labels[col]);
+        }
+        col += cell.colSpan || 1;
+      });
+    });
+  });
+});
+</script>
