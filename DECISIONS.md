@@ -160,6 +160,15 @@ Each entry:
 
 ---
 
+## Report Layout
+
+### 2026-12-12 - Accept the narrower desktop methodology column from the mobile-table fix
+- **Why:** Shawn accepted it on 2026-12-12. PR #7 (stacked table rows at 640px and below, merge ff7e2ce) set `main.content` to width 100% and min-width 0, which caps the content column to its grid track. At desktop widths the methodology text column went from 852px to 751px (page about 88px taller) and the roadmap chart from 748px to 751px. The TOC no longer overlaps the content, and every page measures 375px at 375.
+- **Scope:** The Quarto report pages on GitHub Pages (`quarto/assets/report.css`).
+- **Do not:** Widen the content column back past its grid track to recover the 852px; that reintroduces the TOC overlap and the 375px overflow.
+
+---
+
 ## Reversed / Superseded
 
 ### ~~2026-05-31 — Use multi-hop join chain for chargeback-to-shipment linkage; no direct join exists~~
