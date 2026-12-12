@@ -23,6 +23,7 @@ format:
   html:
     theme: cosmo
     css: assets/report.css
+    include-after-body: assets/table-stack.html
     fig-align: center
     toc: true
     toc-depth: 2

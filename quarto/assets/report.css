@@ -244,3 +244,116 @@ hr {
     padding: 32px 16px !important;
   }
 }
+
+/* ---- Content column fits its grid track ----
+   main is a grid item; with auto side margins it sized to its widest child
+   (a table or code line), pushing the page past the viewport on phones and
+   into the TOC on desktop. */
+
+main.content,
+#quarto-document-content {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+#quarto-document-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---- Mobile (<=640px): tables stack as labeled blocks ----
+   Design system, Tables > Mobile. No table scrolls sideways. data-label and
+   ARIA roles are added by assets/table-stack.html. */
+
+/* Rank-row name copy used by the stacked lead line; hidden above 640px. */
+#quarto-document-content table td.lead-cell .lead-name { display: none; }
+
+@media (max-width: 640px) {
+  #quarto-document-content div.cell-output-display,
+  #quarto-document-content .table-wrapper {
+    overflow-x: visible;
+  }
+
+  #quarto-document-content pre,
+  #quarto-document-content pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  #quarto-document-content table,
+  #quarto-document-content table > tbody,
+  #quarto-document-content table > tfoot,
+  #quarto-document-content table > tbody > tr,
+  #quarto-document-content table > tfoot > tr,
+  #quarto-document-content table > tbody > tr > td,
+  #quarto-document-content table > tfoot > tr > td {
+    display: block;
+    width: 100%;
+  }
+
+  #quarto-document-content table > colgroup { display: none; }
+
+  #quarto-document-content table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+
+  #quarto-document-content table > tbody > tr {
+    padding: 8px 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  #quarto-document-content table > tbody > tr > td,
+  #quarto-document-content table > tfoot > tr > td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 2px 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  #quarto-document-content table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 50%;
+    font-family: var(--ll-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ll-text-sec);
+    text-align: left;
+  }
+
+  #quarto-document-content table td > .cell-value { min-width: 0; }
+
+  #quarto-document-content table td.lead-cell {
+    justify-content: flex-start;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ll-ink);
+  }
+
+  #quarto-document-content table td.empty-cell { display: none; }
+
+  /* Ranked tables: lead line reads "<rank>. <name>"; the name cell folds in. */
+  #quarto-document-content table td.lead-cell .lead-name { display: inline; }
+  #quarto-document-content table td.merged-cell { display: none; }
+
+  #quarto-document-content table > tfoot > tr {
+    background: #f2f2f2;
+    border-top: 2px solid #d9d9d9;
+  }
+}
