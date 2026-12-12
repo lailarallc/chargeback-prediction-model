@@ -7,7 +7,6 @@ project:
   output-dir: _site
 
 website:
-  title: "Chargeback Prediction Model"
   navbar: false
   sidebar: false
 
