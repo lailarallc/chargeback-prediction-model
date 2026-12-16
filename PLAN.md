@@ -78,6 +78,35 @@ change signals. No shortcut to today's state.
 
 ---
 
+## Improvement arc — 2026-12-16
+
+**Goal:** Improvement pass: fix the SHAP row misalignment for multi-line orders, correct stale CI wiring, fill in CLAUDE.md Stack.
+
+**Why this arc, why now:** Scheduled /improve batch (2026-12-16); due 2026-12-22. Owner concerns taken from the 2026-09-23 audit and the 2026-12-06 HANDOFF (no interview). Audit found one new code defect (05_score SHAP realignment keyed on a non-unique order_id), stale client-mode CI comments and a hint that contradicts the org-secret rule, and a Stack section still all TBD. The Sept CRITICAL (sample Risk Ledger with CHP-RF/CHP-FZ lines presented as model scores) and the 37 vs 36 month window are owner-class and still open.
+
+**Tasks:**
+- [x] 05_score: realign SHAP rows by line position, not order_id; regression test (tests/pipeline/test_score_step.py)
+- [x] client-mode.yml: v0.2.2 comment, lailarallc install URL, org-secret error hint
+- [x] CLAUDE.md: Stack section from the actual code
+- [x] Code review (ce-code-review, report-only) and fix its confirmed findings
+
+**Out of scope (deferred, with reason):**
+- Sample Risk Ledger (CHP-RF/CHP-FZ SKUs, 45 generated rows) shown as model scores: owner-class (what the live demo shows); golden-locked.
+- "37 months" and x12/37 annualization vs canonical 36-month window: owner-class (moves the annualized figure).
+- 07_export overwrites risk_ledger/simulator JSON with [] when 05_score finds no upcoming POs: tied to the sample-ledger ruling above.
+- Pin requirements.txt: needs a DB pipeline run to confirm which versions reproduce AUC 0.699; not runnable here.
+- Prior-chargeback-rate leakage (first-row dataset mean uses all labels; earlier shipments' labels can depend on chargebacks after the current ship date) and uncalibrated balanced-weight probabilities feeding dollar_exposure: methodology changes that move the AUC and exposure figures; owner-class.
+- eda.py join columns: needs a live DB to verify.
+- Vitest not run in CI: the only frontend workflow deploys on push; adding a gate there touches the deploy path.
+
+**Definition of done:**
+- tests/pipeline/test_score_step.py fails on the old 05_score.py and passes on the new one. (Done: verified both ways.)
+- client-mode.yml names v0.2.2 everywhere, installs from lailarallc, and no longer suggests a repo-level secret. (Done.)
+- CLAUDE.md Stack has no TBD. (Done.)
+- Full pytest, golden, client-mode, drift gate and Vitest pass. (Done: 222 / 21 / 15 / clean / 8.)
+
+---
+
 ## Arc history
 
 [Arcs archived here as they complete]
@@ -94,3 +123,10 @@ change signals. No shortcut to today's state.
 - **Other:** HANDOFF.md last entry 2026-07-24 cites stale $693K/$505K figures and misses the Aug-Sep client-mode/font/OG work; CLAUDE.md Stack section still all TBD; README claims Vitest frontend tests but none exist (`npm test` exits 1); eda.py join queries reference nonexistent columns; client-mode.yml comment says v0.2.1 but pins v0.2.2 from the pre-org MsShawnP URL. 218/218 pytest pass; canonical drift gate clean; no secrets in history. Manual security/code/data pass replaced the automated reviews.
 - **Action taken:** Audit only — no fixes this session
 - **Next review:** 2026-12-22
+
+### 2026-12-16 — Improvement pass
+- **Trigger:** scheduled review (/improve batch 2026-12-16)
+- **What was reviewed:** pipeline code (src/pipeline), tests, CI workflows, workflow files, secrets history (gitleaks), ce-code-review on the branch diff, hand data review of features/model/scoring/roadmap/export.
+- **What was fixed:** 05_score SHAP realignment for multi-line orders (+ regression test); client-mode.yml pin comment, org URL and secret hint; CLAUDE.md Stack section; two code-review follow-ups (test now forces a reorder; comment wording).
+- **Deferred:** sample Risk Ledger presented as model scores; 37 vs 36 month window; empty-PO export clobbering demo JSON; requirements pinning; prior-rate leakage and probability calibration; eda.py columns; Vitest in CI. Reasons in the 2026-12-16 arc above.
+- **Next review:** 2027-01-13

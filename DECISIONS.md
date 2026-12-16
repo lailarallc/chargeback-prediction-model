@@ -17,6 +17,27 @@ Each entry:
 
 ---
 
+### 2026-12-16 — Align SHAP rows to scored rows by line position, never by order_id
+
+- **Decision:** 05_score tags each PO line with its input position (`_pos_row`) before scoring and reorders the SHAP rows by that tag after score_pos sorts by dollar_exposure.
+- **Why:** pos_df has one row per order line, so order_id repeats on multi-line orders. The old `{order_id: index}` map kept only the last line, giving every line of a multi-line order the same SHAP row in scored_pos_shap.parquet and simulator.json. An (order_id, sku) key was rejected: two lines of one order can share a SKU. The position tag is unique by construction.
+- **Scope:** every place that pairs scored PO lines with SHAP rows: the realignment in `src/pipeline/05_score.py` run(), the positional zip in `src/pipeline/export.py` build_simulator_payload(), and the attr_df/shap_df pairing in `src/pipeline/04_model.py` run().
+- **Do not:** Do not key any of those three pairings on order_id or any other column that can repeat across lines. Pair by position from a single ordering, or by a tag that is unique per line.
+
+### 2026-12-16 — Safe defaults taken for the owner during the /improve batch (not decided; logged under Needs you)
+
+- **Decision:** Left unchanged: the 45-row sample Risk Ledger (CHP-RF/CHP-FZ SKUs) on the live app; the "37 months" window and x12/37 annualization; 07_export writing [] when no upcoming POs exist; requirements.txt unpinned; the prior-rate and calibration methodology.
+- **Why:** Each moves a published figure or changes what the live demo claims, which is the owner's call. The ledger and summary JSON are byte-locked by tests/test_demo_golden.py.
+- **Scope:** frontend/public/json, quarto/*.qmd, frontend/src/App.tsx, src/pipeline/roadmap.py docstring, src/pipeline/features.py.
+- **Do not:** none.
+
+### 2026-12-16 — client-mode CI installs lailara_engagement from the lailarallc org URL
+
+- **Decision:** Install from `github.com/lailarallc/lailara-engagement.git@v0.2.2`; the empty-token error points at the org secret.
+- **Why:** The repo moved to the org (tag v0.2.2 confirmed there by `gh api`); the MsShawnP path only worked through GitHub's redirect. The old hint told the reader to set a repo-level secret, which the fleet secrets rule forbids. Not verified in CI from this branch (local commits only); the first push will show it.
+- **Scope:** .github/workflows/client-mode.yml.
+- **Do not:** none.
+
 ### 2026-12-05 — Show the assumed prevention rates beside the preventable figure on screen; label the AUC as measured
 
 - **Decision:** The app header and Simulator note call the preventable figure an estimate at assumed rates and list the rates; the AUC is labelled "Measured result" with a one-sentence reading. The rates on screen come from `frontend/src/assumedRates.json`, kept equal to `PREVENTABILITY_FRACTIONS` in `src/pipeline/roadmap.py` by `tests/test_assumed_rates_display.py`.

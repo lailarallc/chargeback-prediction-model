@@ -9,6 +9,23 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-16 — /improve batch: SHAP alignment fix for multi-line orders, CI wiring, Stack section
+
+**Branch / worktree:** `claude/improve-2026-12-16` at `C:\Users\mssha\projects\published\chargeback-prediction-model-improve-2026-12-16`. Local commits only, not pushed or merged.
+
+**Did:** 05_score now realigns SHAP rows by line position; the old order_id key gave every line of a multi-line order one line's SHAP values (regression test tests/pipeline/test_score_step.py fails on old code). client-mode.yml: v0.2.2 comment, lailarallc install URL, org-secret error hint. CLAUDE.md Stack filled in. ce-code-review (report-only): 0 P0-P2; 2 follow-ups fixed. 222 pytest, 21 golden, 15 client-mode, drift clean, 8 Vitest.
+
+**Needs you:**
+1. Live Risk Ledger still shows the 45 generated sample rows (CHP-RF/CHP-FZ SKUs, lines that do not exist in Cinderhaven) as model scores of upcoming shipments. Recommend: label it "illustrative sample" on screen or regenerate from real SKUs; golden lock must move with it.
+2. "37 months" (App.tsx, prevention_roadmap.qmd, tearsheet.qmd) and x12/37 annualization vs the canonical 36-month window. Recommend: confirm the chargeback date range (canon says 2023-01-01 to 2026-01-01, 2,873 rows) and pick one.
+3. When no upcoming POs exist, 07_export overwrites risk_ledger.json/simulator.json with []. Recommend: decide with item 1; then either skip the write or ship the empty state.
+4. Methodology: prior-chargeback-rate feature can see future labels (first-row mean over all labels; 90-day label window reaches past the current ship date), and balanced-weight probabilities are uncalibrated yet feed dollar_exposure and "X% probability" strings. Recommend: a scoped arc; it will move AUC 0.699.
+5. requirements.txt unpinned (AUC drifted 0.7485 -> 0.6986). Recommend: pin after one DB pipeline run that reproduces 0.699.
+
+**Next:** review and merge the branch; push will exercise the new client-mode install URL. Next /improve 2027-01-13.
+
+---
+
 ## 2026-12-06 — SESSION WRAP: app labels the preventable figure as an estimate; AUC as measured
 
 **Started from:** README said 72.8% preventable is assumption-driven; the app screen did not.
