@@ -32,6 +32,7 @@ logger = logging.getLogger(__name__)
 
 FRAMES_DIR = Path("output/frames")
 MODEL_DIR = Path("output/model")
+_POS_ROW = "_pos_row"
 
 
 def _load_historical_rates(frames_dir: Path) -> pd.DataFrame:
@@ -96,6 +97,13 @@ def run(frames_dir: Path = FRAMES_DIR, model_dir: Path = MODEL_DIR) -> None:
 
     product_master_df = query_to_df("SELECT * FROM raw.product_master")
 
+    # Tag each PO line with its input position. pos_df holds one row per order
+    # LINE, so order_id repeats on multi-line orders and cannot key the SHAP
+    # realignment below. build_feature_matrix drops this column (it is not a
+    # model feature); score_pos carries it through on its result.
+    pos_df = pos_df.reset_index(drop=True)
+    pos_df[_POS_ROW] = range(len(pos_df))
+
     scored = score_pos(
         pos_df=pos_df,
         product_master_df=product_master_df,
@@ -113,9 +121,8 @@ def run(frames_dir: Path = FRAMES_DIR, model_dir: Path = MODEL_DIR) -> None:
 
     # Align shap_pos rows to match scored's dollar_exposure sort order.
     # score_pos() sorts its result by dollar_exposure; X_pos is in pos_df order.
-    pos_order = {oid: i for i, oid in enumerate(pos_df["order_id"])}
-    scored_indices = [pos_order[oid] for oid in scored["order_id"]]
-    shap_pos = shap_pos.iloc[scored_indices].reset_index(drop=True)
+    shap_pos = shap_pos.iloc[scored[_POS_ROW].to_numpy()].reset_index(drop=True)
+    scored = scored.drop(columns=[_POS_ROW])
 
     scored.to_parquet(frames_dir / "scored_pos.parquet", index=False)
     shap_pos.to_parquet(frames_dir / "scored_pos_shap.parquet", index=False)
