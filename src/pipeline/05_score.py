@@ -99,8 +99,8 @@ def run(frames_dir: Path = FRAMES_DIR, model_dir: Path = MODEL_DIR) -> None:
 
     # Tag each PO line with its input position. pos_df holds one row per order
     # LINE, so order_id repeats on multi-line orders and cannot key the SHAP
-    # realignment below. build_feature_matrix drops this column (it is not a
-    # model feature); score_pos carries it through on its result.
+    # realignment below. build_feature_matrix's reindex to model.feature_names_in_
+    # drops this column; score_pos carries it through on its result.
     pos_df = pos_df.reset_index(drop=True)
     pos_df[_POS_ROW] = range(len(pos_df))
 

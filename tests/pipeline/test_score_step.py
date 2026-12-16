@@ -69,13 +69,14 @@ def test_shap_rows_follow_each_order_line_when_order_has_multiple_lines(tmp_path
     ).to_parquet(frames_dir / "training_features.parquet", index=False)
 
     # PO1 has two lines: SKU-A (missing GTIN and case dims) and SKU-B (clean).
+    # PO2 comes first with a token value so the dollar_exposure sort must move it.
     pos_df = pd.DataFrame(
         {
-            "order_id": ["PO1", "PO1", "PO2"],
-            "retailer_id": ["WMT", "WMT", "KGR"],
-            "sku": ["SKU-A", "SKU-B", "SKU-C"],
-            "order_date": pd.to_datetime(["2027-02-01", "2027-02-01", "2027-02-02"]),
-            "order_value": [500.0, 5000.0, 1000.0],
+            "order_id": ["PO2", "PO1", "PO1"],
+            "retailer_id": ["KGR", "WMT", "WMT"],
+            "sku": ["SKU-C", "SKU-A", "SKU-B"],
+            "order_date": pd.to_datetime(["2027-02-02", "2027-02-01", "2027-02-01"]),
+            "order_value": [1.0, 500.0, 5000.0],
         }
     )
     product_master = pd.DataFrame(
@@ -102,6 +103,8 @@ def test_shap_rows_follow_each_order_line_when_order_has_multiple_lines(tmp_path
     shap_written = pd.read_parquet(frames_dir / "scored_pos_shap.parquet")
     assert "_pos_row" not in scored.columns
     assert len(scored) == len(shap_written) == 3
+    # The realignment only matters when the dollar_exposure sort moves rows.
+    assert scored["sku"].tolist() != ["SKU-C", "SKU-A", "SKU-B"], "sort left input order"
 
     # Recompute SHAP for each scored row, in scored order, from its own (order, sku).
     rates = step._load_historical_rates(frames_dir)
