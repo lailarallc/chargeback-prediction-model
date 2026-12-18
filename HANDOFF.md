@@ -393,3 +393,15 @@ Then follow the Heavy tier workflow: /office-hours → /plan-ceo-review →
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-18 11:59
+
+**What changed:** SHAP rows align to scored order lines by position, so multi-line orders keep their own values.
+
+**Why:** Keying on order_id gave every line of an order the same values. Owner approved 2026-12-18 (NEEDS-YOU #127).
+
+**State:** No published figure or page changes. The merge deploys nothing.
+
+**Next:** Label the live Risk Ledger as an illustrative sample (follow-up PR).
+
+---
