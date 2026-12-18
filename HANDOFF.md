@@ -405,3 +405,15 @@ Then follow the Heavy tier workflow: /office-hours → /plan-ceo-review →
 **Next:** Label the live Risk Ledger as an illustrative sample (follow-up PR).
 
 ---
+
+## 2026-12-18 12:06
+
+**What changed:** Risk Ledger now says its 45 rows are generated examples, not model scores of Cinderhaven orders.
+
+**Why:** The page presented generated shipments as real scoring. Owner approved 2026-12-18 (NEEDS-YOU #127).
+
+**State:** Checked at 1440 and 375 px. Figures and rows unchanged. The simulator tab has no such label.
+
+**Next:** Decide 37 vs 36 months, and whether the simulator tab needs the same label.
+
+---
