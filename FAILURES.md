@@ -274,3 +274,16 @@ shouldn't re-attempt dead ends because the lesson got lost.
 **Status:** Resolved
 
 **Tags:** preview_start, launch.json, worktree, browser-preview
+
+### 2026-12-16 — First SHAP-alignment regression test never exercised the reorder
+
+**Attempted:** tests/pipeline/test_score_step.py with input lines A, B, C. It failed on the old code (the order_id map collapsed PO1's two lines), so it looked complete.
+
+**Why it didn't work:** The dollar_exposure sort left A, B, C in input order, so the reorder step itself was never tested. Code review caught it. Separately, a `git stash` of 05_score.py to re-check the old code only stashed the uncommitted comment edit, not the already committed fix, so that "fails on old code" check proved nothing.
+
+**What we tried instead:** Put a token-value line first so the sort must move it, assert the order changed, and re-checked against `git show origin/main:src/pipeline/05_score.py` copied over the file (then restored).
+
+**Status:** Resolved
+
+**Tags:** shap, alignment, test, vacuous, git-stash, 05_score
+

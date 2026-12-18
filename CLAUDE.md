@@ -16,12 +16,19 @@ so the brand can intervene before shipment?
 
 ## Stack and tools
 
-- Primary language: TBD (likely Python)
-- Key packages/libraries: TBD — settled in planning
-- Database: TBD — Cinderhaven Data Platform marts (fct_deductions, product
-  data, EDI history, shipment data)
-- Entry point: TBD
-- Other tools: TBD
+- Primary language: Python 3.12 (pipeline); TypeScript (frontend)
+- Key packages: pandas, pyarrow, scikit-learn (GradientBoostingClassifier),
+  shap, joblib, psycopg2-binary, python-dotenv, plotly, pyyaml
+  (requirements.txt, unpinned); React 19 + Vite + Vitest (frontend/package.json)
+- Database: Cinderhaven Data Platform Postgres on Fly.io (raw.retailer_*,
+  raw.product_master, public_staging.stg_product_master_history), read via
+  DATABASE_URL in .env. src/pipeline/db.py runs prod_guard before connecting.
+- Entry point: `python run_pipeline.py` (steps 01-07 in src/pipeline/);
+  client runs: `python client_mode.py`; frontend: `cd frontend && npm run dev`
+- Other tools: Quarto (quarto/ reports, GitHub Pages via render.yml);
+  Cloudflare Workers via Wrangler (deploy-frontend.yml)
+- Tests: `python -m pytest` (CI runs tests/test_demo_golden.py and
+  test_client_mode.py) and `cd frontend && npm test` (Vitest, not run in CI)
 
 ## Project files
 
