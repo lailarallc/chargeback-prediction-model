@@ -81,6 +81,10 @@ export default function RiskLedger({ entries }: Props) {
 
   return (
     <div className="risk-ledger">
+      <p className="sample-note">
+        <strong>Illustrative sample.</strong> These {entries.length} shipments are
+        generated examples. They are not model scores of Cinderhaven orders.
+      </p>
       <div className="summary-bar">
         <div className="summary-stat">
           <span className="summary-label">Total upcoming exposure</span>
