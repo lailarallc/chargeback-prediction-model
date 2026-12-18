@@ -1,5 +1,13 @@
 .risk-ledger {}
 
+/* Says the rows are generated examples; sits above every figure in the tab */
+.sample-note {
+  border-left: 4px solid var(--accent);
+  padding: 4px 16px;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
 /* Summary bar */
 .summary-bar {
   display: flex;

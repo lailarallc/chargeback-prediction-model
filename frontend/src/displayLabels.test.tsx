@@ -36,6 +36,13 @@ describe("retailerLabel", () => {
 });
 
 describe("RiskLedger", () => {
+  it("says the rows are an illustrative sample", () => {
+    const { container } = render(<RiskLedger entries={entries} />);
+    const note = container.querySelector(".sample-note")?.textContent ?? "";
+    expect(note).toContain("Illustrative sample.");
+    expect(note).toContain(`These ${entries.length} shipments`);
+  });
+
   afterEach(cleanup);
 
   it("renders labels, not real names or IDs, beside dollar figures", () => {
