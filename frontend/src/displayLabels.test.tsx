@@ -2,9 +2,12 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import labels from "../../reference/retailer_display_labels.json";
 import ledger from "../public/json/risk_ledger.json";
+import simulator from "../public/json/simulator.json";
+import summary from "../public/json/summary.json";
 import RiskLedger from "./views/RiskLedger";
+import Simulator from "./views/Simulator";
 import { retailerLabel } from "./displayLabels";
-import type { RiskEntry } from "./types";
+import type { RiskEntry, SimulatorEntry, Summary } from "./types";
 
 const entries = ledger as RiskEntry[];
 const partners = Object.values({ ...labels.retailers, ...labels.distributors });
@@ -67,5 +70,19 @@ describe("RiskLedger", () => {
       .filter((t) => t !== "All retailers");
     expect(options).toEqual([...options].sort((a, b) => a.localeCompare(b)));
     expect(options.length).toBe(new Set(entries.map((e) => e.retailer)).size);
+  });
+});
+
+describe("Simulator", () => {
+  afterEach(cleanup);
+
+  it("says the rows are an illustrative sample", () => {
+    const rows = simulator as unknown as SimulatorEntry[];
+    const { container } = render(
+      <Simulator entries={rows} summary={summary as unknown as Summary} />
+    );
+    const note = container.querySelector(".sample-note")?.textContent ?? "";
+    expect(note).toContain("Illustrative sample.");
+    expect(note).toContain(`These ${rows.length} shipments`);
   });
 });

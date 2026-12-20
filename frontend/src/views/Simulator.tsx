@@ -90,6 +90,10 @@ export default function Simulator({ entries, summary }: Props) {
 
   return (
     <div className="simulator">
+      <p className="sample-note">
+        <strong>Illustrative sample.</strong> These {entries.length} shipments are
+        generated examples. They are not model scores of Cinderhaven orders.
+      </p>
       <div className="simulator-layout">
         <div className="simulator-controls">
           <h2>Intervention Controls</h2>
