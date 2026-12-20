@@ -417,3 +417,15 @@ Then follow the Heavy tier workflow: /office-hours → /plan-ceo-review →
 **Next:** Decide 37 vs 36 months, and whether the simulator tab needs the same label.
 
 ---
+
+## 2026-12-20 14:56
+
+**What changed:** The Intervention Simulator tab says its 45 rows are an illustrative sample (PR #16).
+
+**Why:** Only the Risk Ledger had the label. Owner approved it as rulings item 3 (#127).
+
+**State:** Deployed and checked live at 1440px and 375px. The app keeps 37 months; the website case study now says 37 too.
+
+**Next:** No open work from this ruling. Next is the /improve date in PLAN.md.
+
+---
