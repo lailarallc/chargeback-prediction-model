@@ -429,3 +429,15 @@ Then follow the Heavy tier workflow: /office-hours → /plan-ceo-review →
 **Next:** No open work from this ruling. Next is the /improve date in PLAN.md.
 
 ---
+
+## 2026-12-21 13:22
+
+**What changed:** Build tools updated within their current major versions; read-only workflow tokens.
+
+**Why:** OPEN-ITEMS #75: Dependabot and code-scan alerts.
+
+**State:** npm audit finds 0. The new build matches the old one pixel for pixel at 1440 and 375. 10 tests pass. Nothing visitors see changed.
+
+**Next:** Nothing open from this change.
+
+---
