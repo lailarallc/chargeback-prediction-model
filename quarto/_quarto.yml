@@ -7,6 +7,7 @@ project:
   output-dir: _site
 
 website:
+  favicon: assets/favicon.svg
   navbar: false
   sidebar: false
 
