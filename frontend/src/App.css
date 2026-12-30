@@ -17,20 +17,20 @@
   --accent-blue: #1f2e7a;
 
   /* Hong Kong teal */
-  --accent-teal: #158f75;
+  --accent-teal: #00775a;
 
   /* Singapore orange */
-  --accent-gold: #ee8a2a;
-  --accent-gold-dark: #7a3d10;
+  --accent-gold: #3a8fd0;
+  --accent-gold-dark: #024671;
 
   /* Tokyo berry */
-  --accent-rose: #b82d4a;
-  --accent-rose-dark: #7e1f34;
+  --accent-rose: #b04468;
+  --accent-rose-dark: #6f1037;
 
   /* Semantic surfaces */
   --surface-danger: #fce8e7;
-  --surface-warning: #fdeee0;
-  --surface-success: #e4f5f0;
+  --surface-warning: #e4f2fe;
+  --surface-success: #e1ede8;
 
   /* Dark callout card */
   --dark-card-bg: #1a1a1a;
@@ -41,7 +41,7 @@
   --dark-card-item: #ededed;
 
   /* Typography */
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 

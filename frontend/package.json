@@ -12,8 +12,8 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@fontsource/playfair-display": "^5.2.8",
     "@fontsource/source-sans-3": "^5.2.9",
+    "@fontsource/source-serif-4": "^6.0.2",
     "react": "^19.2.5",
     "react-dom": "^19.2.5"
   },
