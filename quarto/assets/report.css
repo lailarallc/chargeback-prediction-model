@@ -22,26 +22,26 @@
   --ll-red:         #cc100a;
 
   /* Hong Kong teal — sequential data */
-  --ll-hk-5:        #063d32;
-  --ll-hk-15:       #0a5c4b;
-  --ll-hk-25:       #0e6e5a;
-  --ll-hk-35:       #158f75;
-  --ll-hk-45:       #1fa282;
-  --ll-hk-55:       #35b595;
-  --ll-hk-70:       #6dcdb5;
-  --ll-hk-85:       #b5e4d8;
-  --ll-hk-95:       #e4f5f0;
+  --ll-hk-5:        #12231d;
+  --ll-hk-15:       #134838;
+  --ll-hk-25:       #1f6b57;
+  --ll-hk-35:       #00775a;
+  --ll-hk-45:       #3d8a70;
+  --ll-hk-55:       #609d87;
+  --ll-hk-70:       #91bbaa;
+  --ll-hk-85:       #c1d9cf;
+  --ll-hk-95:       #e1ede8;
 
   /* Singapore orange — warnings */
-  --ll-sg-55:       #ee8a2a;
-  --ll-sg-95:       #fdeee0;
+  --ll-sg-55:       #3a8fd0;
+  --ll-sg-95:       #e4f2fe;
 
   /* Tokyo berry — risk / negative */
-  --ll-tk-40:       #b82d4a;
-  --ll-tk-95:       #fbe9ed;
+  --ll-tk-40:       #b04468;
+  --ll-tk-95:       #fee8ed;
 
   /* Typography */
-  --ll-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --ll-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --ll-sans:  'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
@@ -131,8 +131,8 @@ td { border-bottom: 1px solid var(--ll-gridline); padding: 0.4rem 0.8rem; }
 tr:last-child td { border-bottom: none; }
 
 /* Semantic row states */
-.row-pass td { background: var(--ll-hk-95); color: #0e6e5a; }
-.row-warn td { background: var(--ll-sg-95); color: #7a3d10; }
+.row-pass td { background: var(--ll-hk-95); color: #1f6b57; }
+.row-warn td { background: var(--ll-sg-95); color: #024671; }
 .row-fail td { background: var(--ll-tk-95); color: #7a0906; }
 
 /* ---- Figures ---- */
