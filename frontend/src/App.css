@@ -11,7 +11,7 @@
   --surface: #f2f2f2;
 
   /* Brand red (1px rules and text only) */
-  --accent: #cc100a;
+  --accent: #1f2e7a; /* Chicago-20 navy. Red is for errors only (2027) */
 
   /* Chicago blue */
   --accent-blue: #1f2e7a;
@@ -213,4 +213,4 @@ tr:last-child td { border-bottom: 0; }
   font-size: 17px;
 }
 
-.error { color: var(--accent); font-weight: 700; }
+.error { color: #cc100a; font-weight: 700; }
