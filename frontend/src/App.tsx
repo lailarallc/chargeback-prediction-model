@@ -44,7 +44,8 @@ export default function App() {
             <h1>Cinderhaven Provisions: Chargeback Risk</h1>
             <p className="subtitle">
               ${Math.round(summary.total_chargeback_amount / 1000)}K in retailer
-              chargebacks over 37 months (Jan 2023 - Jan 2026). An estimated{" "}
+              chargebacks over 37 months (Jan 2023 - Jan 2026), counted from
+              the chargeback records. An estimated{" "}
               ${Math.round(summary.total_preventable / 1000)}K of it (
               {Math.round(summary.preventable_pct * 100)}%) was preventable at
               assumed prevention rates: {assumedRatesText()}. The rates are
