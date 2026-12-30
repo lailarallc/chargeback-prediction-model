@@ -79,9 +79,9 @@ header h1 {
 
 .subtitle {
   color: var(--ink-soft);
-  font-size: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 720px;
   margin: 0;
 }
 
