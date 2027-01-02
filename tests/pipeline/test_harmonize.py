@@ -152,7 +152,7 @@ def test_harmonize_chargebacks_unknown_code_produces_none_not_error():
     df = pd.DataFrame({"reason": ["label_fine", "unknown_code"]})
     result = harmonize_chargebacks(df)
     assert result.loc[0, "root_cause_archetype"] == "data_compliance_error"
-    assert result.loc[1, "root_cause_archetype"] is None
+    assert pd.isna(result.loc[1, "root_cause_archetype"])
 
 
 def test_harmonize_chargebacks_does_not_mutate_input():
@@ -177,12 +177,16 @@ def test_harmonize_deductions_unknown_code_produces_none_not_error():
     df = pd.DataFrame({"deduction_type": ["slotting", "not_real"]})
     result = harmonize_deductions(df)
     assert result.loc[0, "root_cause_archetype"] == "legitimate"
-    assert result.loc[1, "root_cause_archetype"] is None
+    assert pd.isna(result.loc[1, "root_cause_archetype"])
 
 
 def test_platform_codes_since_2026_12_23_all_map():
     for reason in ("late_delivery", "late_fee", "short_case_fine", "label_fine", "asn_fine"):
         assert harmonize_reason(reason) in ARCHETYPES
     for dtype in ("short_ship", "late_otif", "damaged_unsaleables", "spoilage_shortdated", "receiving_miscount",
-                  "label_pallet_asn", "pricing_error", "post_audit", "overage", "other", "promo_billback", "slotting"):
+                  "label_pallet_asn", "pricing_error", "overage", "promo_billback", "slotting"):
         assert harmonize_deduction_type(dtype) in ARCHETYPES
+    # These two name no cause, so they are left for review and not guessed
+    for dtype in ("post_audit", "other"):
+        with pytest.raises(UnmappedCodeError):
+            harmonize_deduction_type(dtype)
