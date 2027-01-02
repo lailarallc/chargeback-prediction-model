@@ -21,6 +21,26 @@ _PMH_COLS = (
 )
 
 
+def _labels_from_shipment(shipments_df: pd.DataFrame, chargebacks_df: pd.DataFrame) -> pd.DataFrame:
+    """1 on the (shipment, sku) line each chargeback names, 0 elsewhere.
+
+    A chargeback with no shipment, or one naming a line that is not in
+    shipments_df, raises: guessing some and reading others would mix two labels.
+    """
+    df = shipments_df.copy().reset_index(drop=True)
+    named = set(zip(chargebacks_df["shipment_id"], chargebacks_df["sku"]))
+    lines = list(zip(df["shipment_id"], df["sku"]))
+    lost = named - set(lines)
+    if lost:
+        raise ValueError(f"{len(lost)} charged (shipment, sku) lines are not in the shipments")
+    df["chargeback"] = [int(line in named) for line in lines]
+    logger.info(
+        "Labeled %d shipment lines as chargeback, from the shipment each of %d events names",
+        int(df["chargeback"].sum()), len(chargebacks_df),
+    )
+    return df
+
+
 def build_chargeback_labels(
     shipments_df: pd.DataFrame,
     chargebacks_df: pd.DataFrame,
@@ -35,7 +55,13 @@ def build_chargeback_labels(
 
     Expects shipments_df to already carry retailer_id, sku, and ship_date —
     built by the multi-hop join in 03_features.py (shipments → orders → order_lines).
+
+    When the chargebacks name their own shipment, as the platform's do since
+    2026-12-23, that shipment is the label and nothing is guessed.
     """
+    if "shipment_id" in chargebacks_df.columns and chargebacks_df["shipment_id"].notna().any():
+        return _labels_from_shipment(shipments_df, chargebacks_df)
+
     df = shipments_df.copy().reset_index(drop=True)
     df["_row_id"] = df.index
     df["chargeback"] = 0

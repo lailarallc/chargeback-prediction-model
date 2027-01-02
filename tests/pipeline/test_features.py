@@ -330,3 +330,27 @@ def test_build_training_features_all_expected_columns_present(
     ]
     for col in expected:
         assert col in result.columns, f"Missing expected column: {col}"
+
+
+# ---------------------------------------------------------------------------
+# Chargebacks that name their own shipment
+# ---------------------------------------------------------------------------
+
+
+def _named(shipments, shipment_id, sku):
+    ships = shipments.assign(shipment_id=["S1", "S2", "S3", "S4", "S5"])
+    return ships, pd.DataFrame({
+        "retailer_id": ["RET-1"], "sku": [sku], "shipment_id": [shipment_id],
+        "chargeback_date": pd.to_datetime(["2024-04-01"]),
+    })
+
+
+def test_label_is_the_shipment_the_chargeback_names(shipments):
+    # The 90-day guess would pick S2, the most recent; the chargeback names S1.
+    result = build_chargeback_labels(*_named(shipments, "S1", "SKU-A"))
+    assert result.loc[result["chargeback"] == 1, "shipment_id"].tolist() == ["S1"]
+
+
+def test_chargeback_naming_an_unknown_line_raises(shipments):
+    with pytest.raises(ValueError, match="1 charged"):
+        build_chargeback_labels(*_named(shipments, "S1", "SKU-B"))

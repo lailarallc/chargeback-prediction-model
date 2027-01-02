@@ -33,7 +33,7 @@ SELECT
     o.retailer_id,
     o.requested_ship_date,
     ol.sku,
-    ol.units_ordered
+    ol.units_current AS units_ordered
 FROM raw.retailer_shipments s
 JOIN raw.retailer_orders      o  ON s.order_id = o.order_id
 JOIN raw.retailer_order_lines ol ON o.order_id = ol.order_id

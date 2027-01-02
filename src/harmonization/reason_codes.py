@@ -36,6 +36,11 @@ REASON_TO_ARCHETYPE: dict[str, str] = {
     "late_delivery": "asn_timing_infraction",
     "short_ship":              "logistics_overage",
     "receiving_discrepancy":   "data_compliance_error",
+    # The platform's reasons since 2026-12-23: a short load, a flat late fee,
+    # and a ship notice that never came or came late.
+    "short_case_fine":         "logistics_overage",
+    "late_fee":                "asn_timing_infraction",
+    "asn_fine":                "asn_timing_infraction",
 }
 
 # retailer_deduction_codes.deduction_type → archetype
@@ -50,6 +55,13 @@ DEDUCTION_TYPE_TO_ARCHETYPE: dict[str, str] = {
     "pallet_fine":              "logistics_overage",
     "promo_billback":           "legitimate",
     "receiving_discrepancy":    "data_compliance_error",
+    # The platform's types since 2026-12-23 (its anchor A4.05)
+    "late_otif":                "asn_timing_infraction",
+    "damaged_unsaleables":      "logistics_overage",
+    "spoilage_shortdated":      "logistics_overage",
+    "receiving_miscount":       "data_compliance_error",
+    "label_pallet_asn":         "data_compliance_error",
+    "overage":                  "logistics_overage",
 }
 
 
